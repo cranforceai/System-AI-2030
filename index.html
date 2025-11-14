@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System 2030 AI – BlackGold Offline v5.2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 200 60" class="logo"><text x="0" y="45" font-size="40" font-family="Poppins, Arial" fill="#c9a33f">SYSTEM 2030</text></svg>
+      <div class="sub">AI • BlackGold</div>
+    </div>
+    <nav id="nav">
+      <button data-view="dashboard" class="nav-btn active">📋 Dashboard</button>
+      <button data-view="budowy" class="nav-btn">🏗️ Budowy</button>
+      <button data-view="operatorzy" class="nav-btn">👷 Operatorzy</button>
+      <button data-view="raporty" class="nav-btn">🗓️ Raporty</button>
+      <button data-view="finanse" class="nav-btn">💰 Finanse</button>
+      <button data-view="ustawienia" class="nav-btn">⚙️ Ustawienia</button>
+      <button id="logout" class="nav-btn danger">🚪 Wyloguj</button>
+    </nav>
+    <div class="version">Offline v5.2</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div id="crumbs">Panel</div>
+      <div class="right">
+        <span id="roleTag" class="tag">Gość</span>
+        <span id="clock"></span>
+      </div>
+    </header>
+
+    <section id="loginView" class="card login-card">
+      <h1>Zaloguj się</h1>
+      <p class="muted">Wybierz rolę i podaj dane, aby wejść do systemu.</p>
+      <form id="loginForm">
+        <div class="row">
+          <label>Rola</label>
+          <select id="role">
+            <option value="admin">Administrator</option>
+            <option value="kierownik">Kierownik</option>
+            <option value="operator">Operator</option>
+            <option value="finanse">Finanse</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Login</label>
+          <input id="login" placeholder="np. admin / kierownik / operator1 / finanse" required />
+        </div>
+        <div class="row">
+          <label>Hasło</label>
+          <input id="password" type="password" placeholder="hasło" required />
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Zaloguj</button>
+          <button class="ghost" type="button" id="prefill">Autowypełnij</button>
+        </div>
+        <p class="muted tiny">Domyślne: admin/admin123 • kierownik/kier123 • operator1/op123 • finanse/money123</p>
+      </form>
+    </section>
+
+    <section id="content" class="content"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
